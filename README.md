@@ -56,6 +56,8 @@ There are also two important improvements.
 ## TODO
 
 - [ ] Examine `.inf` files
+- [ ] `finalize.bat`: Add a prompt to install AnyDesk/RustDesk
+- [ ] `finalize.bat`: Add a prompt to install VLC
 
 <details>
 <summary>Edited README from <code>tiny11</code></summary>
