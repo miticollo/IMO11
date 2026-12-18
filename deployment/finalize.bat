@@ -23,6 +23,10 @@ Start-Process -FilePath 'net' -ArgumentList 'user DEFAULTUSER0 /delete' -Verb Ru
 # Ensures that Invoke-WebRequest uses TLS 1.2
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+## Check if machine is virtual
+$ComputerModel = Get-CimInstance -ClassName 'Win32_ComputerSystemProduct' | Where-Object -Property 'Name' -match 'Virtual'
+[boolean]$IsVirtual = If (-not [string]::IsNullorWhiteSpace($ComputerModel)) { $true } Else { $false }
+
 Check-Internet
 & ([ScriptBlock]::Create((irm https://get.activated.win))) /Z-Windows /Z-SCID
 
@@ -98,6 +102,37 @@ if ($decision -eq 1) {
         irm https://gist.githubusercontent.com/miticollo/ffafe6530d13522761871a372e98f5be/raw/Acrobat_Reader_DC_x64.ps1 | iex
         Invoke-Item -Path "$DownloadsFolder\AcroRdrDCx64"
     }
+}
+
+Write-Output ' '
+$decision = $Host.UI.PromptForChoice('', 'Do you want to install VLC?', @('&Yes'; '&No'), 0)
+if ($decision -eq 0) {
+    $files = (Invoke-WebRequest -Uri 'https://download.videolan.org/pub/videolan/vlc/last/win64/' -UseBasicParsing).Links.Href
+    $installer = $files | Where-Object { $_ -like '*.msi' }
+    $Parameters = @{
+	Uri             = "https://download.videolan.org/pub/videolan/vlc/last/win64/$installer"
+	OutFile         = "$DownloadsFolder\$installer"
+	UseBasicParsing = $true
+	Verbose         = $true
+    }
+    Invoke-WebRequest @Parameters
+    $checksum = $files | Where-Object { $_ -like '*.msi.sha256' }
+    $Parameters.Uri = "https://download.videolan.org/pub/videolan/vlc/last/win64/$checksum"
+    $Parameters.OutFile = "$DownloadsFolder\$checksum"
+    Invoke-WebRequest @Parameters
+    if ((Get-FileHash -LiteralPath "$DownloadsFolder\$installer" -Algorithm SHA256).Hash -ne ((Get-Content "$DownloadsFolder\$checksum") -split "\s+")[0]) {
+        throw 'VLC SHA256 mismatch.'
+    }
+    Remove-Item -Path "$DownloadsFolder\$checksum" -Force
+    
+    Start-Process -FilePath "$DownloadsFolder\$filename" -Wait
+
+    Remove-Item -Path "$DownloadsFolder\$filename" -Force
+}
+
+if ($IsVirtual) {
+    $DesktopFolder = Get-ItemPropertyValue -Path 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders' -Name 'Desktop'
+    Invoke-WebRequest -Uri 'https://live.sysinternals.com/sdelete64.exe' -OutFile "$DesktopFolder\sdelete64.exe" -Verbose
 }
 
 Write-Output ' '

@@ -57,8 +57,8 @@ There are also two important improvements.
 
 - [ ] Examine `.inf` files
 - [ ] `finalize.bat`: Add a prompt to install AnyDesk/RustDesk
-- [ ] `finalize.bat`: Add a prompt to install VLC
-- [ ] `finalize.bat`: Download `sdelete` if I'm running on VM
+- [X] `finalize.bat`: Add a prompt to install VLC
+- [X] `finalize.bat`: Download `sdelete` if I'm running on VM
 
 <details>
 <summary>Edited README from <code>tiny11</code></summary>
