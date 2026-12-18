@@ -89,6 +89,7 @@ if ($decision -eq 0) {
 
     # HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths
     Start-Process -FilePath 'powershell' -ArgumentList '-ep unrestricted -nop -c "Add-MpPreference -ExclusionPath ''%ProgramFiles%\Adobe\Acrobat DC\''"' -Verb RunAs -Wait
+    Start-Process -FilePath 'powershell' -ArgumentList '-ep unrestricted -nop -c "Add-MpPreference -ExclusionPath ''%ProgramFiles(x86)%\Adobe\Acrobat DC\''"' -Verb RunAs -Wait
 
     $DesktopFolder = Get-ItemPropertyValue -Path 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders' -Name 'Desktop'
     Invoke-WebRequest -Uri 'https://live.sysinternals.com/Procmon64.exe' -OutFile "$DesktopFolder\Procmon64.exe" -Verbose
