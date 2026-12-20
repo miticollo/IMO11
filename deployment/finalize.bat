@@ -136,6 +136,14 @@ if ($IsVirtual) {
 }
 
 Write-Output ' '
+$decision = $Host.UI.PromptForChoice('', 'Do you want to disable automatic updates over MicrosoftEdgeUpdate.exe for the WebView2 Runtime?', @('&Yes'; '&No'), 1)
+if ($decision -eq 0) {
+    # https://forums.mydigitallife.net/threads/discussion-windows-11-enterprise-iot-enterprise-n-ltsc-2024-24h2-26100-x.88280/post-1924050
+    Start-Process -FilePath 'reg' -ArgumentList 'ADD HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate /v Update{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5} /t REG_DWORD /d 0 /f' -Verb RunAs
+    # https://joji.me/en-us/blog/understanding-the-edge-and-edge-webview2-update-logs/#md-dllentry
+}
+
+Write-Output ' '
 $decision = $Host.UI.PromptForChoice('', 'Do you want to add a new account?', @('&Yes'; '&No'), 1)
 if ($decision -eq 0) {
     # During OOBE you can create an account without password.
