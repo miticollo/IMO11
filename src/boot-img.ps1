@@ -65,12 +65,12 @@ reg unload HKLM\zSOFTWARE
 
 Write-Output "Optimize the Windows PE image"
 dism.exe /Image:$ScratchDisk\scratchdir /NoRestart /Cleanup-Image /StartComponentCleanup /ResetBase 2>&1
-Remove-Item -Path "$ScratchDisk\scratchdir\Windows\inf\setupapi.offline*.log" -ErrorAction Continue
+Remove-Item -Path "$ScratchDisk\scratchdir\Windows\inf\setupapi.offline*.log"
 Write-Output "Unmount the Windows PE image"
 Dismount-WindowsImage -Path $ScratchDisk\scratchdir -Save
 
 Write-Output "Export the Windows PE image to reduce wim size"
 
 Export-WindowsImage -SourceImagePath "$wimFilePath" -SourceName "$name" -DestinationImagePath "$ScratchDisk\scratchdir\boot2.wim" -DestinationName 'Microsoft Windows PE (amd64)' -CompressionType 'max' -Setbootable
-Remove-Item $wimFilePath -ErrorAction Continue
+Remove-Item $wimFilePath
 Move-Item -Path "$ScratchDisk\scratchdir\boot2.wim" -Destination "$wimFilePath"

@@ -172,8 +172,6 @@ param (
 )
 
 # https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-5.1
-# If any exception occurs it will stop the script execution or it will execute Catch
-$erroractionPreference = "stop"
 $Global:InformationPreference = 'Continue'
 
 $RootDir = $PSScriptRoot -replace '[\\]+$', ''
@@ -527,7 +525,7 @@ Write-Output "Unmounting image..."
 Dismount-WindowsImage -Path "$ScratchDisk\scratchdir" -Save
 Write-Output "Exporting final image to highly compressed ESD format..."
 dism '/Export-Image' "/SourceImageFile:$ScratchDisk\imo11\sources\install.wim" /SourceIndex:$index "/DestinationImageFile:$ScratchDisk\imo11\sources\install.esd" '/Compress:recovery' 2>&1
-Remove-Item "$ScratchDisk\imo11\sources\install.wim" -ErrorAction Continue
+Remove-Item "$ScratchDisk\imo11\sources\install.wim"
 Write-Output "Windows image completed. Continuing with boot.wim."
 Start-Sleep -Seconds 2
 Clear-Host

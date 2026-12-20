@@ -54,6 +54,6 @@
     $packagesToRemove | ForEach-Object -Process {
         Write-Output "Removing ${_}..."
         # https://msfn.org/board/topic/152688-win6x_registry_tweak/page/5#comment-1093253_wrap
-        Remove-WindowsPackage -Path "$ScratchDisk\scratchdir" -PackageName "$_" -NoRestart -ErrorAction Continue
+        Remove-WindowsPackage -Path "$ScratchDisk\scratchdir" -PackageName "$_" -NoRestart
     }
 #endregion

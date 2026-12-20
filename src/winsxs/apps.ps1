@@ -69,5 +69,5 @@ $packagesToRemove = $packages | Where-Object {
     $packagePrefixes -contains ($packagePrefixes | Where-Object { $packageName -like "*$_*" })
 }
 foreach ($package in $packagesToRemove) {
-    Remove-AppxProvisionedPackage -Path "$ScratchDisk\scratchdir" -PackageName "$package" -ErrorAction Continue
+    Remove-AppxProvisionedPackage -Path "$ScratchDisk\scratchdir" -PackageName "$package"
 }

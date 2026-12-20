@@ -8,7 +8,7 @@ $null = Remove-Item -Path "$ScratchDisk\imo11" -Recurse -Force
 Write-Output "Cleanup check :"
 if (Test-Path -Path "$ScratchDisk\imo11") {
     Write-Output "imo11 folder still exists. Attempting to remove it again..."
-    Remove-Item -Path "$ScratchDisk\imo11" -Recurse -Force -ErrorAction Continue
+    Remove-Item -Path "$ScratchDisk\imo11" -Recurse -Force
     if (Test-Path -Path "$ScratchDisk\imo11") {
         Write-Output "Failed to remove imo11 folder."
     } else {
@@ -19,7 +19,7 @@ if (Test-Path -Path "$ScratchDisk\imo11") {
 }
 if (Test-Path -Path "$ScratchDisk\scratchdir") {
     Write-Output "scratchdir folder still exists. Attempting to remove it again..."
-    Remove-Item -Path "$ScratchDisk\scratchdir" -Recurse -Force -ErrorAction Continue
+    Remove-Item -Path "$ScratchDisk\scratchdir" -Recurse -Force
     if (Test-Path -Path "$ScratchDisk\scratchdir") {
         Write-Output "Failed to remove scratchdir folder."
     } else {

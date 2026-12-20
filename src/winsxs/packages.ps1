@@ -55,7 +55,7 @@
 
     $removablePackages | ForEach-Object -Process {
         Write-Output "Removing ${_}..."
-        Disable-WindowsOptionalFeature -Path "$ScratchDisk\scratchdir" -FeatureName "$_" -PackageName '@Package' -Remove -NoRestart -ErrorAction Continue
+        Disable-WindowsOptionalFeature -Path "$ScratchDisk\scratchdir" -FeatureName "$_" -PackageName '@Package' -Remove -NoRestart
     }
 
     reg load HKLM\zSOFTWARE $ScratchDisk\scratchdir\Windows\System32\config\SOFTWARE
@@ -67,6 +67,6 @@
     Write-Output "Removing Microsoft-Windows-MicrosoftEdgeDevToolsClient..."
     # https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/removable-packages/microsoft-windows-microsoftedgedevtoolsclient
     $packages | ForEach-Object -Process {
-        Disable-WindowsOptionalFeature -Path "$ScratchDisk\scratchdir" -FeatureName 'Microsoft-Windows-MicrosoftEdgeDevToolsClient' -PackageName "$_" -Remove -NoRestart -ErrorAction Continue
+        Disable-WindowsOptionalFeature -Path "$ScratchDisk\scratchdir" -FeatureName 'Microsoft-Windows-MicrosoftEdgeDevToolsClient' -PackageName "$_" -Remove -NoRestart -ErrorAction SilentlyContinue
     }
 #endregion
