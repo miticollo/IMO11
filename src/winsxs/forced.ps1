@@ -7,6 +7,7 @@
     # https://ntlite.com/community/threads/updates-when-using-uup-dump.2578/#post-39817
     # https://stackoverflow.com/a/76731469
     # https://forums.mydigitallife.net/threads/removing-features-from-an-online-win10-instalation.79311/#post-1511749
+    # https://forums.mydigitallife.net/threads/findings-about-windows-10-releases.57062/post-1806368
     $ForcedRemovedPackages = @(
         # deprecated: https://devblogs.microsoft.com/powershell/windows-powershell-2-0-deprecation/#what-does-this-mean-for-me
         # removed: https://support.microsoft.com/en-us/topic/powershell-2-0-removal-from-windows-fe6d1edc-2ed2-4c33-b297-afe82a64200a
