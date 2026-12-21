@@ -1,4 +1,6 @@
-#Requires -Version 5.1
+@(echo off% <#%)
+set "0=%~f0"&powershell -nop -c iex ([io.file]::ReadAllText($env:0)) &exit /b ||#>)[1]
+## just copy-paste into powershell - it's a standalone hybrid script
 
 # Ensures that Invoke-WebRequest uses TLS 1.2
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -12,3 +14,4 @@ Start-Process "https://uupdump.net/get.php?id=$($firstBuild.Value.uuid)&edition=
 Write-Output ''
 Write-Output 'Press any key to close this windows...';
 $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown');
+
