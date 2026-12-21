@@ -125,9 +125,9 @@ if ($decision -eq 0) {
     }
     Remove-Item -Path "$DownloadsFolder\$checksum" -Force
     
-    Start-Process -FilePath "$DownloadsFolder\$filename" -Wait
+    Start-Process -FilePath "$DownloadsFolder\$installer" -Wait
 
-    Remove-Item -Path "$DownloadsFolder\$filename" -Force
+    Remove-Item -Path "$DownloadsFolder\$installer" -Force
 }
 
 if ($IsVirtual) {
