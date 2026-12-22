@@ -37,6 +37,9 @@ Write-Output "Open documents in separate windows"
 # https://www.adobe.com/devnet-docs/acrobatetk/tools/PrefRef/Windows/AVGeneral.html#idkeyname_1_6830
 Set-RegistryValue "HKLM\zNTUSER\Software\Adobe\${productName}\${version}\AVGeneral" -ValueName 'bSDIMode' -Type 'REG_DWORD' -Data '1'
 
+Write-Output "Do not show comments pane when a PDF with comments is opened"
+Set-RegistryValue "HKLM\zNTUSER\Software\Adobe\${productName}\${version}\AVGeneral" -ValueName 'bOpenCommentAppAutomatically' -Type 'REG_DWORD' -Data '0'
+
 Write-Output "Add Custom Info Panels for Adobe Acrobat"
 New-Item -Path "$ScratchDisk\scratchdir\Program Files (x86)\Common Files\Adobe\Acrobat\DC\XMP\Custom File Info Panels" -ItemType 'Directory'
 'TDMRep', 'PDFDeclarationsWindows', 'ISOStandards' | ForEach-Object -Process {
