@@ -59,6 +59,7 @@ There are also two important improvements.
 - [ ] `finalize.bat`: Add a prompt to install AnyDesk/RustDesk
 - [X] `finalize.bat`: Add a prompt to install VLC
 - [X] `finalize.bat`: Download `sdelete` if I'm running on VM
+- [ ] Remove `MicrosoftEdgeUpdateTaskMachineCore` and `MicrosoftEdgeUpdateTaskMachineUA` from task scheduling
 
 <details>
 <summary>Edited README from <code>tiny11</code></summary>
